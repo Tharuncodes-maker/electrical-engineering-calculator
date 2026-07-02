@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+<h2>Calculator</h2>
+
+<select id="mode" onchange="updateUI()">
+<option value="v">Find Voltage</option>
+<option value="i">Find Current</option>
+<option value="r">Find Resistance</option>
+<option value="p">Find Power</option>
+<option value="e">Find Energy</option>
+</select>
+
+<input id="x">
+<input id="y">
+
+<button onclick="calc()">Calculate</button>
+
+<div class="output" id="out"></div>
+
+<button class="back" onclick="location.href='index.html'">Back</button>
+</div>
+
+<script>
+function updateUI(){
+if(mode.value=="v"){x.placeholder="Current (A)"; y.placeholder="Resistance (Ω)";}
+if(mode.value=="i"){x.placeholder="Voltage (V)"; y.placeholder="Resistance (Ω)";}
+if(mode.value=="r"){x.placeholder="Voltage (V)"; y.placeholder="Current (A)";}
+if(mode.value=="p"){x.placeholder="Voltage (V)"; y.placeholder="Current (A)";}
+if(mode.value=="e"){x.placeholder="Power (W)"; y.placeholder="Time (s)";}
+}
+updateUI();
+
+function calc(){
+let a=parseFloat(x.value)||0;
+let b=parseFloat(y.value)||1;
+let r;
+
+if(mode.value=="v") r=a*b;
+if(mode.value=="i") r=a/b;
+if(mode.value=="r") r=a/b;
+if(mode.value=="p") r=a*b;
+if(mode.value=="e") r=a*b;
+
+out.innerHTML="Result: "+r.toFixed(2);
+}
+</script>
+
+</body>
+</html>

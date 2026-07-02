@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>3 Phase</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+<h2>3 Phase</h2>
+
+<input id="v" placeholder="Line Voltage (V)">
+<input id="i" placeholder="Line Current (A)">
+<input id="pfval" placeholder="Power Factor">
+
+<button onclick="calc()">Calculate</button>
+
+<div class="output" id="out"></div>
+
+<!-- 👇 GRAPH LEGEND (VERY IMPORTANT FOR UNDERSTANDING) -->
+<div>
+🔴 Phase R (0°)  
+<br>🟡 Phase Y (120° shift)  
+<br>🔵 Phase B (240° shift)
+</div>
+
+<canvas id="g" width="300" height="200"></canvas>
+
+<button class="back" onclick="location.href='index.html'">Back</button>
+</div>
+
+<script>
+function calc(){
+let V=parseFloat(document.getElementById("v").value)||0;
+let I=parseFloat(document.getElementById("i").value)||0;
+let pf=parseFloat(document.getElementById("pfval").value)||1;
+
+let P=Math.sqrt(3)*V*I*pf;
+let S=Math.sqrt(3)*V*I;
+let Q=Math.sqrt(S*S-P*P);
+
+// CLEAR EXPLANATION OUTPUT
+out.innerHTML=
+`Total Power (P) = ${P.toFixed(2)} W
+<br>Apparent Power (S) = ${S.toFixed(2)} VA
+<br>Reactive Power (Q) = ${Q.toFixed(2)} VAR
+
+<br><br>Graph Explanation:
+<br>🔴 Phase R → Reference wave (starts at 0°)
+<br>🟡 Phase Y → Shifted by 120°
+<br>🔵 Phase B → Shifted by 240°
+<br><br>All three waves are equal in amplitude but shifted in phase`;
+
+let ctx=g.getContext("2d");
+ctx.clearRect(0,0,300,200);
+
+// Phase R (0°)
+ctx.beginPath();
+ctx.strokeStyle="red";
+for(let x=0;x<300;x++){
+ctx.lineTo(x,100+30*Math.sin(x*0.05));
+}
+ctx.stroke();
+
+// Phase Y (120° shift)
+ctx.beginPath();
+ctx.strokeStyle="yellow";
+for(let x=0;x<300;x++){
+ctx.lineTo(x,100+30*Math.sin(x*0.05 + 2*Math.PI/3));
+}
+ctx.stroke();
+
+// Phase B (240° shift)
+ctx.beginPath();
+ctx.strokeStyle="blue";
+for(let x=0;x<300;x++){
+ctx.lineTo(x,100+30*Math.sin(x*0.05 + 4*Math.PI/3));
+}
+ctx.stroke();
+}
+</script>
+
+</body>
+</html>

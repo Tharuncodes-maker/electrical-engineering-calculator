@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Converter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+<h2>Converter</h2>
+
+<select id="type" onchange="updateUnits()">
+<option value="power">W → hp</option>
+<option value="pressure1">atm → bar</option>
+<option value="pressure2">atm → mmHg</option>
+<option value="energy1">J → cal</option>
+<option value="energy2">J → Nm</option>
+<option value="force">N → kg·m/s²</option>
+<option value="length">km → miles</option>
+<option value="pressure3">Pa → N/m²</option>
+<option value="temp">°C → °F</option>
+</select>
+
+<input id="input" placeholder="Enter value" oninput="convert()">
+
+<div class="output" id="out"></div>
+
+<button class="back" onclick="location.href='index.html'">Back</button>
+</div>
+
+<script>
+function convert(){
+let v=parseFloat(input.value)||0;
+
+switch(type.value){
+case "power": out.innerHTML=(v*0.001341)+" hp"; break;
+case "pressure1": out.innerHTML=(v*1.013)+" bar"; break;
+case "pressure2": out.innerHTML=(v*760)+" mmHg"; break;
+case "energy1": out.innerHTML=(v*0.239)+" cal"; break;
+case "energy2": out.innerHTML=v+" Nm"; break;
+case "force": out.innerHTML=v+" kg·m/s²"; break;
+case "length": out.innerHTML=(v*0.621)+" miles"; break;
+case "pressure3": out.innerHTML=v+" N/m²"; break;
+case "temp": out.innerHTML=((v*9/5)+32)+" °F"; break;
+}
+}
+</script>
+
+</body>
+</html>

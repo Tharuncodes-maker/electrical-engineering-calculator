@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Power Triangle</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+<h2>Power Triangle</h2>
+
+<input id="p" placeholder="Active Power (W)">
+<input id="q" placeholder="Reactive Power (VAR)">
+
+<button onclick="calc()">Calculate</button>
+
+<div class="output" id="out"></div>
+
+<canvas id="t" width="300" height="200"></canvas>
+
+<button class="back" onclick="location.href='index.html'">Back</button>
+</div>
+
+<script>
+function calc(){
+let P=parseFloat(p.value)||0;
+let Q=parseFloat(q.value)||0;
+
+let S=Math.sqrt(P*P+Q*Q);
+let pf=P/S;
+let theta=Math.acos(pf)*(180/Math.PI);
+
+// FULL FORM OUTPUT
+out.innerHTML=
+`Apparent Power (S) = ${S.toFixed(2)} VA
+<br>Power Factor (cosθ) = ${pf.toFixed(2)}
+<br>Phase Angle (θ) = ${theta.toFixed(2)}°`;
+
+let ctx=t.getContext("2d");
+ctx.clearRect(0,0,300,200);
+
+ctx.beginPath();
+ctx.moveTo(50,150);
+ctx.lineTo(200,150);
+ctx.lineTo(200,50);
+ctx.closePath();
+ctx.stroke();
+}
+</script>
+
+</body>
+</html>

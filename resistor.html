@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Resistor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+<h2>Resistor Code</h2>
+
+<select id="a"></select>
+<select id="b"></select>
+<select id="c"></select>
+<select id="d">
+<option value="5">Gold</option>
+<option value="10">Silver</option>
+</select>
+
+<button onclick="calc()">Calculate</button>
+
+<div class="output" id="out"></div>
+
+<button class="back" onclick="location.href='index.html'">Back</button>
+</div>
+
+<script>
+let colors=["Black","Brown","Red","Orange","Yellow","Green","Blue","Violet","Grey","White"];
+
+colors.forEach((col,i)=>{
+a.innerHTML+=`<option value=${i}>${col}</option>`;
+b.innerHTML+=`<option value=${i}>${col}</option>`;
+});
+
+[1,10,100,1000].forEach(v=>{
+c.innerHTML+=`<option value=${v}>x${v}</option>`;
+});
+
+function calc(){
+let val=(a.value*10+Number(b.value))*c.value;
+out.innerHTML=val+" Ω ±"+d.value+"%";
+}
+</script>
+
+</body>
+</html>

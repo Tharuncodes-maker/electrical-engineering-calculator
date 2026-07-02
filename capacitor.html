@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Capacitor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+<h2>Capacitor</h2>
+
+<input id="v" placeholder="Voltage (V)">
+<input id="r" placeholder="Resistance (Ω)">
+<input id="c1" placeholder="Capacitance (F)">
+
+<div>🟢 Charging Curve | 🔴 Discharging Curve</div>
+
+<canvas id="g" width="300" height="200"></canvas>
+
+<div class="output" id="out"></div>
+
+<button class="back" onclick="location.href='index.html'">Back</button>
+</div>
+
+<script>
+setInterval(draw,500);
+
+function draw(){
+let V=parseFloat(v.value)||5;
+let R=parseFloat(r.value)||1;
+let C=parseFloat(c1.value)||1;
+
+let tau=R*C;
+
+// CLEAR OUTPUT
+out.innerHTML=
+`Time Constant (τ = RC) = ${tau}
+
+<br><br>🟢 Charging → Voltage increases exponentially
+<br>🔴 Discharging → Voltage decreases exponentially`;
+
+let ctx=g.getContext("2d");
+ctx.clearRect(0,0,300,200);
+
+// Charging (green)
+ctx.beginPath();
+ctx.strokeStyle="green";
+for(let x=0;x<300;x++){
+let t=x/50;
+let y=200-(V*(1-Math.exp(-t/tau))*30);
+ctx.lineTo(x,y);
+}
+ctx.stroke();
+
+// Discharging (red)
+ctx.beginPath();
+ctx.strokeStyle="red";
+for(let x=0;x<300;x++){
+let t=x/50;
+let y=200-(V*Math.exp(-t/tau)*30);
+ctx.lineTo(x,y);
+}
+ctx.stroke();
+}
+</script>
+
+</body>
+</html>

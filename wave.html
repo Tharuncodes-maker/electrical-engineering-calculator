@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AC Wave</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+<h2>AC Wave</h2>
+
+<input id="a1" placeholder="Amplitude 1">
+<input id="f1" placeholder="Frequency 1">
+
+<input id="a2" placeholder="Amplitude 2">
+<input id="f2" placeholder="Frequency 2">
+
+<button onclick="draw()">Show</button>
+
+<div class="output" id="out"></div>
+
+<canvas id="c" width="300" height="200"></canvas>
+
+<button class="back" onclick="location.href='index.html'">Back</button>
+</div>
+
+<script>
+function draw(){
+let A1=parseFloat(a1.value)||0;
+let f1v=parseFloat(f1.value)||1;
+let A2=parseFloat(a2.value)||0;
+let f2v=parseFloat(f2.value)||1;
+
+// FULL VALUES
+out.innerHTML=
+`Wave 1:
+<br>Peak Value = ${A1}
+<br>RMS Value = ${(A1/1.414).toFixed(2)}
+<br>Average Value = ${(2*A1/Math.PI).toFixed(2)}
+<br>Frequency = ${f1v} Hz
+<br>Time Period = ${(1/f1v).toFixed(2)} s
+
+<br><br>
+
+Wave 2:
+<br>Peak Value = ${A2}
+<br>RMS Value = ${(A2/1.414).toFixed(2)}
+<br>Average Value = ${(2*A2/Math.PI).toFixed(2)}
+<br>Frequency = ${f2v} Hz
+<br>Time Period = ${(1/f2v).toFixed(2)} s`;
+
+let ctx=c.getContext("2d");
+ctx.clearRect(0,0,300,200);
+
+// Wave 1
+ctx.beginPath();
+ctx.strokeStyle="red";
+for(let x=0;x<300;x++){
+ctx.lineTo(x,100+A1*Math.sin(x*0.05*f1v));
+}
+ctx.stroke();
+
+// Wave 2
+ctx.beginPath();
+ctx.strokeStyle="blue";
+for(let x=0;x<300;x++){
+ctx.lineTo(x,100+A2*Math.sin(x*0.05*f2v));
+}
+ctx.stroke();
+}
+</script>
+
+</body>
+</html>
